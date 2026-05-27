@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="page-title">Toss Impact Analysis</h1>
+        <p class="page-subtitle">Understand the correlation between winning the toss and winning the match, toss decisions, and defending vs chasing dynamics.</p>
+    </div>
+</div>
+
+<!-- Filters Section -->
+<form method="GET" action="/toss" class="filter-bar">
+    <div class="row align-items-center">
+        <div class="col-md-4 col-sm-6 mb-2 mb-md-0">
+            <label for="season" class="form-label text-secondary fw-semibold">Filter by Season</label>
+            <select name="season" id="season" class="form-select form-select-dark auto-submit-select">
+                <option value="All">All Seasons</option>
+                {% for s in global_seasons %}
+                <option value="{{ s }}" {% if selected_season|string == s|string %}selected{% endif %}>Season {{ s }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-8 col-sm-6 text-md-end mt-2 mt-md-0">
+            <span class="text-secondary small"><i class="fa-solid fa-circle-info me-1"></i>Changing the season updates the toss decisions and outcome statistics.</span>
+        </div>
+    </div>
+</form>
+
+<!-- KPI Summary Cards -->
+<div class="row mb-4">
+    <div class="col-md-4 col-sm-12 mb-3">
+        <div class="kpi-card">
+            <div>
+                <div class="kpi-label">Matches Analyzed</div>
+                <div class="kpi-value">{{ toss_data.total_matches }}</div>
+            </div>
+            <div class="kpi-card-icon info">
+                <i class="fa-solid fa-circle-nodes"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-sm-12 mb-3">
+        <div class="kpi-card">
+            <div>
+                <div class="kpi-label">Toss & Match Winners</div>
+                <div class="kpi-value">{{ toss_data.toss_winner_is_winner_count }}</div>
+            </div>
+            <div class="kpi-card-icon primary">
+                <i class="fa-solid fa-handshake"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-sm-12 mb-3">
+        <div class="kpi-card">
+            <div>
+                <div class="kpi-label">Toss Winner Win Rate</div>
+                <div class="kpi-value">{{ toss_data.toss_winner_is_winner_pct }}%</div>
+            </div>
+            <div class="kpi-card-icon warning">
+                <i class="fa-solid fa-chart-pie"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Visual Charts Section -->
+<div class="row">
+    <div class="col-lg-4 col-md-6 col-12">
+        <div class="card-glass">
+            <div id="tossDecisionChart"></div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-6 col-12">
+        <div class="card-glass">
+            <div id="tossMatchWinnerChart"></div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-12 col-12">
+        <div class="card-glass">
+            <div id="defendingVsChasingChart"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Textual Analytical Takeaways -->
+<div class="row">
+    <div class="col-12">
+        <div class="card-glass">
+            <h4 class="text-white fw-bold mb-3"><i class="fa-solid fa-lightbulb text-warning me-2"></i>Key Toss Analytical Takeaways</h4>
+            <div class="row text-secondary">
+                <div class="col-md-6 col-12">
+                    <ul class="lh-lg">
+                        <li>
+                            <strong class="text-white">Fielding Preference:</strong> Over the years, a significant majority of teams winning the toss choose to <span class="text-info fw-bold">field first</span>. This is primarily due to the dew factor in night matches, which makes bowling in the second innings harder, and the confidence in chasing targets under lights.
+                        </li>
+                        <li>
+                            <strong class="text-white">Toss Advantage:</strong> The "Toss Winner is Match Winner" percentage floats around <span class="text-primary fw-bold">{{ toss_data.toss_winner_is_winner_pct }}%</span>. This indicates that while winning the toss provides a slight tactical advantage (e.g., choosing depending on pitch conditions), it does not guarantee a victory.
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-12">
+                    <ul class="lh-lg">
+                        <li>
+                            <strong class="text-white">Defending vs Chasing:</strong> In our analyzed matches, <span class="text-success fw-bold">{{ toss_data.chasing_wins }} matches</span> were won chasing (batting second), compared to <span class="text-warning fw-bold">{{ toss_data.defending_wins }} matches</span> won defending (batting first). This highlights the chasing bias in T20 cricket.
+                        </li>
+                        <li>
+                            <strong class="text-white">Fault Tolerance Strategy:</strong> Tie and No Result matches (where games were abandoned due to rain or washouts) are filtered out from batting decisions analysis and listed separately under <span class="text-white">No Results</span> to ensure statistical accuracy.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Render Plotly charts
+    renderPlotlyChart('tossDecisionChart', '{{ decision_chart|safe }}');
+    renderPlotlyChart('tossMatchWinnerChart', '{{ winner_chart|safe }}');
+    renderPlotlyChart('defendingVsChasingChart', '{{ defending_vs_chasing_chart|safe }}');
+</script>
+{% endblock %}

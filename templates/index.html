@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="page-title">IPL Analytics Dashboard</h1>
+        <p class="page-subtitle">Interactive cricket insights and historical analysis based on match summaries and ball-by-ball details.</p>
+    </div>
+</div>
+
+<!-- KPI Summary Cards -->
+<div class="row mb-4">
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="kpi-card">
+            <div>
+                <div class="kpi-label">Matches Played</div>
+                <div class="kpi-value">{{ total_matches }}</div>
+            </div>
+            <div class="kpi-card-icon primary">
+                <i class="fa-solid fa-cricket-bat-ball"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="kpi-card">
+            <div>
+                <div class="kpi-label">IPL Seasons</div>
+                <div class="kpi-value">{{ total_seasons }}</div>
+            </div>
+            <div class="kpi-card-icon secondary">
+                <i class="fa-solid fa-calendar-days"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="kpi-card">
+            <div>
+                <div class="kpi-label">Franchises</div>
+                <div class="kpi-value">{{ total_teams }}</div>
+            </div>
+            <div class="kpi-card-icon info">
+                <i class="fa-solid fa-users"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="kpi-card">
+            <div>
+                <div class="kpi-label">Venues Used</div>
+                <div class="kpi-value">{{ total_venues }}</div>
+            </div>
+            <div class="kpi-card-icon warning">
+                <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart Section -->
+<div class="row">
+    <div class="col-lg-6 col-12">
+        <div class="card-glass">
+            <div id="matchesPerSeasonChart"></div>
+        </div>
+    </div>
+    <div class="col-lg-6 col-12">
+        <div class="card-glass">
+            <div id="mostSuccessfulTeamsChart"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Section: Top Teams Table -->
+<div class="row mt-2">
+    <div class="col-12">
+        <div class="card-glass">
+            <h4 class="mb-4 text-white fw-bold"><i class="fa-solid fa-trophy text-warning me-2"></i>IPL Top Successful Teams</h4>
+            <div class="table-responsive table-responsive-glass">
+                <table class="table table-dark-custom">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Team</th>
+                            <th>Matches Played</th>
+                            <th>Matches Won</th>
+                            <th>Matches Lost</th>
+                            <th>Win Percentage (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for team in team_summary %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td class="fw-bold">{{ team.Team }}</td>
+                            <td>{{ team.Played }}</td>
+                            <td class="text-success fw-bold">{{ team.Won }}</td>
+                            <td class="text-danger">{{ team.Lost }}</td>
+                            <td class="text-info fw-bold">{{ team.WinRate }}%</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center">No team wins data available. Check datasets.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Render Plotly charts
+    renderPlotlyChart('matchesPerSeasonChart', '{{ matches_chart|safe }}');
+    renderPlotlyChart('mostSuccessfulTeamsChart', '{{ wins_chart|safe }}');
+</script>
+{% endblock %}

@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="page-title">Team Wins & Analysis</h1>
+        <p class="page-subtitle">Analyze overall franchise win rates, season-wise performance trends, and compare teams head-to-head.</p>
+    </div>
+</div>
+
+<!-- Filters Section -->
+<form method="GET" action="/teams" class="filter-bar">
+    <div class="row align-items-center">
+        <div class="col-md-4 col-sm-6 mb-2 mb-md-0">
+            <label for="season" class="form-label text-secondary fw-semibold">Filter by Season</label>
+            <select name="season" id="season" class="form-select form-select-dark auto-submit-select">
+                <option value="All">All Seasons</option>
+                {% for s in global_seasons %}
+                <option value="{{ s }}" {% if selected_season|string == s|string %}selected{% endif %}>Season {{ s }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-8 col-sm-6 text-md-end mt-2 mt-md-0">
+            <span class="text-secondary small"><i class="fa-solid fa-circle-info me-1"></i>Changing the season updates the win statistics table and chart below.</span>
+        </div>
+    </div>
+</form>
+
+<!-- Visual Charts Section -->
+<div class="row">
+    <div class="col-lg-6 col-12">
+        <div class="card-glass">
+            <div id="winRateChart"></div>
+        </div>
+    </div>
+    <div class="col-lg-6 col-12">
+        <div class="card-glass">
+            <div id="winsTrendChart"></div>
+            <div class="chart-caption mt-2 px-3 pb-3">
+                <strong>What this shows:</strong> Season-wise number of matches won by the top teams. Hover any line to see exact wins for a season. The small table below shows the numeric values used by the chart for quick scanning.
+            </div>
+            {% if trend_table %}
+            <div class="table-responsive px-3 pb-3">
+                <table class="table table-sm table-dark-custom small">
+                    <thead>
+                        <tr>
+                            {% for col in trend_table[0].keys() %}
+                            <th>{{ col }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in trend_table %}
+                        <tr>
+                            {% for v in row.values() %}
+                            <td>{{ v }}</td>
+                            {% endfor %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Stats Table Section -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card-glass">
+            <h4 class="mb-4 text-white fw-bold">
+                <i class="fa-solid fa-list-check text-primary me-2"></i>
+                Franchise Standings Summary {% if selected_season %}(Season {{ selected_season }}){% else %}(All Seasons){% endif %}
+            </h4>
+            <div class="table-responsive table-responsive-glass">
+                <table class="table table-dark-custom">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Team</th>
+                            <th>Matches Played</th>
+                            <th>Matches Won</th>
+                            <th>Matches Lost</th>
+                            <th>Win Percentage (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for team in team_summary %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td class="fw-bold">{{ team.Team }}</td>
+                            <td>{{ team.Played }}</td>
+                            <td class="text-success fw-bold">{{ team.Won }}</td>
+                            <td class="text-danger">{{ team.Lost }}</td>
+                            <td class="text-info fw-bold">{{ team.WinRate }}%</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-3 text-muted">No stats found for this season.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BONUS FEATURE: Head-to-Head Comparison -->
+<div class="row">
+    <div class="col-12">
+        <div class="card-glass border-primary-glow">
+            <h3 class="text-white fw-bold mb-3"><i class="fa-solid fa-code-compare text-info me-2"></i>Head-to-Head Team Comparison</h3>
+            <p class="text-secondary small">Compare any two IPL teams head-to-head to view their match history, win rates, and venue records.</p>
+            
+            <form method="GET" action="/teams" class="row align-items-end g-3 mb-4">
+                {% if selected_season %}
+                <input type="hidden" name="season" value="{{ selected_season }}">
+                {% endif %}
+                <div class="col-md-4 col-12">
+                    <label for="team1" class="form-label text-secondary fw-semibold">Select Team 1</label>
+                    <select name="team1" id="team1" class="form-select form-select-dark" required>
+                        <option value="">-- Choose Team 1 --</option>
+                        {% for t in global_teams %}
+                        <option value="{{ t }}" {% if team1 == t %}selected{% endif %}>{{ t }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4 col-12">
+                    <label for="team2" class="form-label text-secondary fw-semibold">Select Team 2</label>
+                    <select name="team2" id="team2" class="form-select form-select-dark" required>
+                        <option value="">-- Choose Team 2 --</option>
+                        {% for t in global_teams %}
+                        <option value="{{ t }}" {% if team2 == t %}selected{% endif %}>{{ t }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4 col-12">
+                    <button type="submit" class="btn btn-premium w-100"><i class="fa-solid fa-bolt me-2"></i>Compare Franchise Stats</button>
+                </div>
+            </form>
+
+            {% if h2h_data %}
+            <hr class="border-secondary my-4">
+            
+            <!-- Versus Screen -->
+            <div class="row align-items-center mb-4">
+                <div class="col-12">
+                    <div class="h2h-versus-container">
+                        <div class="h2h-team-logo-box">
+                            <i class="fa-solid fa-shield-halved fs-1 text-info"></i>
+                            <div class="h2h-team-name text-info">{{ h2h_data.team1 }}</div>
+                            <div class="fs-4 fw-bold mt-2 text-white">{{ h2h_data.team1_wins }} Wins</div>
+                        </div>
+                        <div class="h2h-vs-circle">VS</div>
+                        <div class="h2h-team-logo-box">
+                            <i class="fa-solid fa-shield-halved fs-1 text-secondary"></i>
+                            <div class="h2h-team-name text-secondary">{{ h2h_data.team2 }}</div>
+                            <div class="fs-4 fw-bold mt-2 text-white">{{ h2h_data.team2_wins }} Wins</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Ratios & Progress -->
+            <div class="row mb-4">
+                <div class="col-md-8 mx-auto col-12">
+                    <div class="h2h-stat-bar-title">Match wins distribution (Total Played: {{ h2h_data.played }})</div>
+                    {% set t1_pct = (h2h_data.team1_wins / h2h_data.played * 100)|round(1) if h2h_data.played > 0 else 0 %}
+                    {% set t2_pct = (h2h_data.team2_wins / h2h_data.played * 100)|round(1) if h2h_data.played > 0 else 0 %}
+                    {% set tie_pct = (h2h_data.no_result / h2h_data.played * 100)|round(1) if h2h_data.played > 0 else 0 %}
+                    <div class="h2h-stat-progress-container">
+                        {% if h2h_data.team1_wins > 0 %}
+                        <div class="h2h-progress-team1" style="width: {{ t1_pct }}%">{{ t1_pct }}%</div>
+                        {% endif %}
+                        {% if h2h_data.no_result > 0 %}
+                        <div class="h2h-progress-tie" style="width: {{ tie_pct }}%">{{ h2h_data.no_result }} Tie</div>
+                        {% endif %}
+                        {% if h2h_data.team2_wins > 0 %}
+                        <div class="h2h-progress-team2" style="width: {{ t2_pct }}%">{{ t2_pct }}%</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual Pie Chart and Match Listing -->
+            <div class="row">
+                <div class="col-md-6 col-12 mb-3">
+                    <div class="card-glass border-glass p-3 h-100">
+                        <div id="h2hChart"></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12 mb-3">
+                    <div class="card-glass border-glass p-3 h-100">
+                        <h5 class="text-white fw-bold mb-3"><i class="fa-solid fa-history text-warning me-2"></i>Last 5 Encounters</h5>
+                        <div class="table-responsive table-responsive-glass">
+                            <table class="table table-dark-custom table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Venue</th>
+                                        <th>Winner</th>
+                                        <th>Margin</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for match in h2h_data.last_5|reverse %}
+                                    <tr>
+                                        <td class="small">{{ match.date }}</td>
+                                        <td class="small text-truncate" style="max-width: 140px;" title="{{ match.venue }}">{{ match.venue }}</td>
+                                        <td class="small fw-bold text-success">{{ match.winner }}</td>
+                                        <td class="small text-secondary">{{ match.margin }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% elif team1 and team2 and team1 == team2 %}
+            <div class="alert alert-warning card-glass border-warning text-center" role="alert">
+                <i class="fa-solid fa-triangle-exclamation me-2"></i>Please select two different teams to compare.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Render Plotly charts
+    renderPlotlyChart('winRateChart', '{{ winrate_chart|safe }}');
+    renderPlotlyChart('winsTrendChart', '{{ trend_chart|safe }}');
+    
+    {% if h2h_chart %}
+    renderPlotlyChart('h2hChart', '{{ h2h_chart|safe }}');
+    {% endif %}
+</script>
+{% endblock %}

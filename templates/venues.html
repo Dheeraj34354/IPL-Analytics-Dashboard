@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="page-title">Venue Analytics</h1>
+        <p class="page-subtitle">Examine pitch behaviors, average 1st and 2nd innings scores, and match outcomes at various stadiums.</p>
+    </div>
+</div>
+
+<!-- Filters Section -->
+<form method="GET" action="/venues" class="filter-bar">
+    <div class="row align-items-center">
+        <div class="col-md-4 col-sm-6 mb-2 mb-md-0">
+            <label for="season" class="form-label text-secondary fw-semibold">Filter by Season</label>
+            <select name="season" id="season" class="form-select form-select-dark auto-submit-select">
+                <option value="All">All Seasons</option>
+                {% for s in global_seasons %}
+                <option value="{{ s }}" {% if selected_season|string == s|string %}selected{% endif %}>Season {{ s }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-8 col-sm-6 text-md-end mt-2 mt-md-0">
+            <span class="text-secondary small"><i class="fa-solid fa-circle-info me-1"></i>Stadium stats are computed from ball-by-ball innings totals.</span>
+        </div>
+    </div>
+</form>
+
+<!-- Visual Charts Section -->
+<div class="row">
+    <div class="col-lg-6 col-12">
+        <div class="card-glass">
+            <div id="avgScoresChart"></div>
+        </div>
+    </div>
+    <div class="col-lg-6 col-12">
+        <div class="card-glass">
+            <div id="winsComparisonChart"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Detailed Stats Table Section -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card-glass">
+            <h4 class="mb-4 text-white fw-bold">
+                <i class="fa-solid fa-mountain-city text-info me-2"></i>
+                Stadium Performance Records
+            </h4>
+            <div class="table-responsive table-responsive-glass">
+                <table class="table table-dark-custom">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Venue / Stadium</th>
+                            <th>Matches Played</th>
+                            <th>Won Defending</th>
+                            <th>Won Chasing</th>
+                            <th>Avg 1st Innings</th>
+                            <th>Avg 2nd Innings</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for venue in venues %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td class="fw-bold text-white">{{ venue.Venue }}</td>
+                            <td>{{ venue.Matches }}</td>
+                            <td class="text-success">{{ venue.DefendingWins }}</td>
+                            <td class="text-info">{{ venue.ChasingWins }}</td>
+                            <td class="text-warning fw-bold">{{ venue.Avg1stInnings }}</td>
+                            <td class="text-secondary">{{ venue.Avg2ndInnings }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center py-3 text-muted">No stadium records found. Check datasets.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Render Plotly charts
+    renderPlotlyChart('avgScoresChart', '{{ avg_scores_chart|safe }}');
+    renderPlotlyChart('winsComparisonChart', '{{ wins_comparison_chart|safe }}');
+</script>
+{% endblock %}

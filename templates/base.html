@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL Analytics Dashboard</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://img.icons8.com/color/48/cricket.png">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <!-- Plotly CDN JS -->
+    <script src="https://cdn.plot.ly/plotly-2.30.0.min.js"></script>
+    <!-- Custom Premium CSS -->
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <a href="/" class="sidebar-brand">
+            <i class="fa-solid fa-trophy"></i>
+            <span>IPL ANALYTICS</span>
+        </a>
+        <ul class="sidebar-menu">
+            <li class="sidebar-item">
+                <a href="/" class="sidebar-link {% if active_page == 'index' %}active{% endif %}">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Overview</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="/teams" class="sidebar-link {% if active_page == 'teams' %}active{% endif %}">
+                    <i class="fa-solid fa-people-group"></i>
+                    <span>Team Wins</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="/batsmen" class="sidebar-link {% if active_page == 'batsmen' %}active{% endif %}">
+                    <i class="fa-solid fa-baseball-bat-ball"></i>
+                    <span>Batsman Stats</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="/bowlers" class="sidebar-link {% if active_page == 'bowlers' %}active{% endif %}">
+                    <i class="fa-solid fa-circle-notch"></i>
+                    <span>Bowler Stats</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="/toss" class="sidebar-link {% if active_page == 'toss' %}active{% endif %}">
+                    <i class="fa-solid fa-coin"></i>
+                    <span>Toss Analysis</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="/venues" class="sidebar-link {% if active_page == 'venues' %}active{% endif %}">
+                    <i class="fa-solid fa-mountain"></i>
+                    <span>Venue Analysis</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Mobile Sidebar Toggle -->
+    <button class="mobile-nav-toggle">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <!-- Error alert if initialization or routing fails -->
+        {% if error %}
+        <div class="alert alert-danger alert-dismissible fade show card-glass border-danger" role="alert">
+            <div class="d-flex align-items-center">
+                <i class="fa-solid fa-circle-exclamation fs-3 me-3 text-danger"></i>
+                <div>
+                    <h5 class="alert-heading fw-bold mb-1">An Error Occurred!</h5>
+                    <p class="mb-0">{{ msg }}</p>
+                </div>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Premium JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

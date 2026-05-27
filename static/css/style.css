@@ -1,0 +1,423 @@
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* Global Variables & Colors */
+:root {
+    --bg-dark: #111827;
+    --bg-card: rgba(22, 28, 44, 0.9);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --primary: #3b82f6;      /* Soft blue */
+    --primary-soft: rgba(59, 130, 246, 0.12);
+    --secondary: #60a5fa;    /* Gentle blue */
+    --info: #38bdf8;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --success: #22c55e;
+    --sidebar-width: 250px;
+    --sidebar-bg: #111827;
+}
+
+/* Base Styles */
+body {
+    background-color: var(--bg-dark);
+    background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(17, 24, 39, 1));
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #141428;
+}
+::-webkit-scrollbar-thumb {
+    background: #27293d;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+/* Sidebar Styling */
+.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    width: var(--sidebar-width);
+    background-color: rgba(15, 23, 42, 0.98);
+    border-right: 1px solid rgba(148, 163, 184, 0.12);
+    transition: all 0.3s ease;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar-brand {
+    padding: 1.5rem;
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.sidebar-brand i {
+    color: var(--primary);
+    margin-right: 10px;
+    font-size: 1.5rem;
+}
+
+.sidebar-menu {
+    padding: 1.5rem 0.75rem;
+    list-style: none;
+    margin: 0;
+}
+
+.sidebar-item {
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.sidebar-link i {
+    margin-right: 12px;
+    width: 20px;
+    text-align: center;
+    font-size: 1.1rem;
+    transition: all 0.2s ease;
+}
+
+.sidebar-link:hover {
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-link.active {
+    color: var(--text-primary);
+    background: rgba(56, 189, 248, 0.15);
+    box-shadow: none;
+    border-left: 3px solid var(--primary);
+}
+
+.sidebar-link.active i {
+    color: var(--primary);
+}
+
+/* Main Content Area */
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding: 2rem;
+    min-height: 100vh;
+    transition: all 0.3s ease;
+}
+
+/* Glassmorphism Cards */
+.card-glass {
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.3);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-glass:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.35);
+    border-color: rgba(148, 163, 184, 0.2);
+}
+
+/* KPI Summary Cards */
+.kpi-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(39, 41, 61, 0.6), rgba(30, 30, 46, 0.6));
+    border: 1px solid var(--border-glass);
+}
+
+.kpi-card-icon {
+    font-size: 2.25rem;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+.kpi-card-icon.primary {
+    background-color: var(--primary-glow);
+    color: var(--primary);
+}
+
+.kpi-card-icon.secondary {
+    background-color: var(--secondary-glow);
+    color: var(--secondary);
+}
+
+.kpi-card-icon.info {
+    background-color: rgba(31, 142, 241, 0.15);
+    color: var(--info);
+}
+
+.kpi-card-icon.warning {
+    background-color: rgba(255, 141, 114, 0.15);
+    color: var(--warning);
+}
+
+.kpi-value {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-top: 4px;
+}
+
+.kpi-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Header & Filters Section */
+.page-title {
+    font-weight: 800;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+    letter-spacing: 0.02em;
+}
+
+.page-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+}
+
+.filter-bar {
+    background: rgba(30, 30, 46, 0.4);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 2rem;
+}
+
+/* Form Controls Styling */
+.form-select-dark, .form-control-dark {
+    background-color: #1e1e2f;
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.form-select-dark:focus, .form-control-dark:focus {
+    background-color: #27293d;
+    border-color: var(--primary);
+    box-shadow: 0 0 8px var(--primary-glow);
+    color: var(--text-primary);
+    outline: none;
+}
+
+.btn-premium {
+    background: var(--primary);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 0.6rem 1.25rem;
+    border-radius: 10px;
+    transition: background 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.24);
+}
+
+.btn-premium:hover {
+    transform: translateY(-1px);
+    background: #2563eb;
+    color: white;
+}
+
+/* Tables Styling */
+.table-responsive-glass {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-glass);
+}
+
+.table-dark-custom {
+    background-color: transparent !important;
+    margin-bottom: 0;
+    color: var(--text-primary);
+}
+
+.table-dark-custom th {
+    background-color: rgba(30, 41, 59, 0.92) !important;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    color: #f8fafc;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    padding: 1rem;
+}
+
+.table-dark-custom td {
+    background-color: rgba(30, 30, 46, 0.3) !important;
+    border-bottom: 1px solid var(--border-glass);
+    padding: 0.9rem 1rem;
+    vertical-align: middle;
+    color: var(--text-primary);
+}
+
+.table-dark-custom tr:hover td {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Head to Head Visualizations */
+.h2h-versus-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.h2h-team-logo-box {
+    flex: 1;
+    padding: 1.5rem;
+}
+
+.h2h-team-name {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-top: 1rem;
+    color: #ffffff;
+}
+
+.h2h-vs-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--danger), var(--warning));
+    color: white;
+    font-weight: 800;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(253, 93, 147, 0.4);
+    margin: 0 2rem;
+}
+
+.h2h-stat-bar-title {
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 1rem;
+    text-transform: uppercase;
+}
+
+.h2h-stat-progress-container {
+    display: flex;
+    height: 24px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-glass);
+}
+
+.h2h-progress-team1 {
+    background: linear-gradient(90deg, var(--info), var(--primary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: white;
+    transition: width 0.6s ease;
+}
+
+.h2h-progress-team2 {
+    background: linear-gradient(90deg, var(--secondary), var(--danger));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: white;
+    transition: width 0.6s ease;
+}
+
+.h2h-progress-tie {
+    background: #3c3f58;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: white;
+    transition: width 0.6s ease;
+}
+
+/* Responsive Overrides */
+@media (max-width: 991.98px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    .main-content {
+        margin-left: 0;
+        padding: 1.5rem;
+    }
+    .mobile-nav-toggle {
+        display: block !important;
+    }
+}
+
+.mobile-nav-toggle {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--info));
+    color: white;
+    border: none;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 214, 180, 0.4);
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
