@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # IPL Analytics Dashboard 🏏
 
 An interactive web-based dashboard built using **Python Flask, Pandas, Plotly, HTML5, CSS3 (Vanilla), and JavaScript** that parses, cleans, and visualizes historical Indian Premier League (IPL) matches and ball-by-ball delivery datasets (2008–2019).
@@ -116,3 +117,7 @@ ipl-dashboard/
 ## Dataset Handling
 
 The datasets are automatically downloaded during the first application startup and cached locally inside the `data/` directory.
+=======
+# IPL-Analytics-Dashboard
+Interactive IPL Analytics Dashboard using Flask, Pandas, and Plotly with fault-tolerant data processing and cricket insights.
+>>>>>>> 10b22f6de0f6a8fd5a1f051dd976654372afe925
