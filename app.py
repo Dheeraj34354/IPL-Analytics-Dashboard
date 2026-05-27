@@ -335,4 +335,6 @@ def api_search_bowlers():
         return jsonify({'success': False, 'error': str(e)})
 
 if __name__ == "__main__":
-    app.run(debug=True, host="127.0.0.1", port=5000)
+    import os
+    debug_mode = os.environ.get('FLASK_ENV') == 'development'
+    app.run(debug=debug_mode, host="0.0.0.0", port=int(os.environ.get('PORT', 5000)))
